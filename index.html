@@ -1,0 +1,1094 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEX_STORE — Женская одежда · Самара</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f7f8;
+      --ink: #111111;
+      --muted: #5f6065;
+      --line: #e4e4e7;
+      --accent: #e4002b;
+      --accent-dark: #b80022;
+      --max: 1240px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; color: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-mark {
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .brand-city {
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .nav-link {
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 12px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .nav-link:hover { border-color: var(--line); }
+
+    .cart-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ink);
+      color: #fff;
+      border: 1px solid var(--ink);
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cart-trigger:hover { background: #262629; }
+    .cart-count {
+      font-variant-numeric: tabular-nums;
+      background: var(--accent);
+      color: #fff;
+      padding: 1px 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Hero */
+    .hero {
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+    }
+    .hero-main {
+      padding: 56px 36px 44px;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--accent);
+      display: inline-block;
+    }
+    h1 {
+      margin: 14px 0 16px;
+      font-size: clamp(32px, 4.6vw, 56px);
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      max-width: 14ch;
+    }
+    .hero-sub {
+      margin: 0;
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 52ch;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--ink);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+      text-align: center;
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+    }
+    .btn-secondary {
+      background: #fff;
+      color: var(--ink);
+    }
+    .btn-secondary:hover {
+      background: var(--surface);
+    }
+
+    .hero-aside {
+      display: grid;
+      grid-template-rows: 1fr auto;
+    }
+    .hero-photo {
+      position: relative;
+      background: var(--surface);
+      min-height: 360px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-caption {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .hero-meta {
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      background: var(--surface);
+    }
+    .meta-item strong {
+      display: block;
+      font-size: 18px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .meta-item span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Section controls */
+    .catalog-head {
+      padding: 40px 0 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-title {
+      margin: 0;
+      font-size: clamp(24px, 3vw, 34px);
+      letter-spacing: -0.025em;
+      font-weight: 700;
+    }
+    .section-note {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .filter-btn:hover { border-color: var(--ink); }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    /* Grid */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-left: 1px solid var(--line);
+    }
+    .card {
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+    }
+    .card-media {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background: var(--surface);
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .card:hover .card-media img { transform: scale(1.03); }
+    .card-num {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--line);
+      padding: 3px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .card-cat {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .card-price {
+      font-size: 17px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .card-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .size-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+    .size-btn {
+      min-width: 36px;
+      padding: 5px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: #fff;
+      cursor: pointer;
+    }
+    .size-btn.active {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #fff;
+    }
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .btn-sm {
+      padding: 9px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #fff;
+      cursor: pointer;
+      text-align: center;
+    }
+    .btn-sm:hover { background: #262629; }
+    .btn-sm-outline {
+      padding: 9px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-sm-outline:hover { border-color: var(--ink); }
+
+    /* Info section */
+    .info-section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--line);
+    }
+    .info-box {
+      padding: 28px 24px;
+      border-right: 1px solid var(--line);
+    }
+    .info-box:last-child { border-right: none; }
+    .info-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .info-box h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      letter-spacing: -0.015em;
+    }
+    .info-box p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .info-links {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .inline-link {
+      font-size: 13px;
+      font-weight: 600;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 1px;
+    }
+
+    footer {
+      padding: 24px 0 40px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 17, 17, 0.45);
+      z-index: 60;
+      display: none;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(440px, 100vw);
+      background: #fff;
+      z-index: 70;
+      border-left: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.2s ease;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .drawer-head h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .close-btn {
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 6px 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .drawer-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .cart-empty {
+      padding: 28px 16px;
+      border: 1px dashed var(--line);
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .cart-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line);
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .cart-item-info strong {
+      display: block;
+      font-size: 14px;
+    }
+    .cart-item-info span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--line);
+      background: #fff;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .qty-val {
+      min-width: 18px;
+      text-align: center;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .delivery-opts {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    .del-btn {
+      text-align: left;
+      padding: 9px 12px;
+      font-size: 13px;
+      border: 1px solid var(--line);
+      background: #fff;
+      cursor: pointer;
+    }
+    .del-btn.active {
+      border-color: var(--ink);
+      background: var(--surface);
+      font-weight: 600;
+    }
+    .text-input {
+      width: 100%;
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      font-size: 14px;
+      background: #fff;
+    }
+    .preview-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 12px;
+      font-size: 12px;
+      white-space: pre-wrap;
+      color: var(--muted);
+    }
+    .drawer-foot {
+      padding: 16px 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #fff;
+    }
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 16px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 4px;
+    }
+    .btn-block {
+      width: 100%;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .catalog-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-main { border-right: none; border-bottom: 1px solid var(--line); padding: 36px 24px; }
+      .info-grid { grid-template-columns: 1fr; }
+      .info-box { border-right: none; border-bottom: 1px solid var(--line); }
+      .info-box:last-child { border-bottom: none; }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 0 14px; }
+      .brand-city { display: none; }
+      .nav-link { display: none; }
+      .hero-main { padding: 28px 18px; }
+      .hero-cta .btn { width: 100%; }
+      .catalog-grid { grid-template-columns: 1fr; }
+      .card-actions { grid-template-columns: 1fr; }
+      .hero-meta { padding: 16px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">MEX_STORE</span>
+        <span class="brand-city">Самара · ТЦ Охотный ряд</span>
+      </a>
+      <div class="nav-actions">
+        <a href="#catalog" class="nav-link">Каталог</a>
+        <a href="#contacts" class="nav-link">Магазин и доставка</a>
+        <button class="cart-trigger" id="openCartBtn" type="button">
+          <span>Корзина</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-main">
+            <div>
+              <div class="eyebrow">
+                <span class="eyebrow-dot"></span>
+                <span>Самара · Доставка по всей России</span>
+              </div>
+              <h1>Новая зимняя коллекция в наличии</h1>
+              <p class="hero-sub">
+                Верхняя одежда, трикотажные костюмы и базовые образы из актуальных поставок.
+                Примерка в ТЦ «Охотный ряд» (Московское ш., 53, секция 130) или быстрый заказ с готовой корзиной в Telegram.
+              </p>
+            </div>
+            <div class="hero-cta">
+              <a href="#catalog" class="btn btn-primary">Выбрать образ</a>
+              <a href="https://t.me/mex_manager" target="_blank" rel="noopener" class="btn btn-secondary">Спросить @mex_manager</a>
+            </div>
+          </div>
+          <div class="hero-aside">
+            <div class="hero-photo">
+              <img src="assets/look1.jpg" alt="Шуба с поясом MEX_STORE" />
+              <div class="hero-caption">01 · Шуба с поясом — 8 000 ₽</div>
+            </div>
+            <div class="hero-meta">
+              <div class="meta-item">
+                <strong>174K+</strong>
+                <span>в Telegram @mex_store_online</span>
+              </div>
+              <div class="meta-item">
+                <strong>11:00–21:00</strong>
+                <span>ежедневно, секция 130</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog" class="container">
+      <div class="catalog-head">
+        <div>
+          <h2 class="section-title">Актуальный каталог</h2>
+          <p class="section-note">Выберите размер, добавьте модели в корзину и отправьте готовый заказ менеджеру в один клик.</p>
+        </div>
+        <div class="filters" id="filterBar">
+          <button class="filter-btn active" data-cat="all" type="button">Все (8)</button>
+          <button class="filter-btn" data-cat="outerwear" type="button">Верхняя одежда</button>
+          <button class="filter-btn" data-cat="sets" type="button">Костюмы и трикотаж</button>
+          <button class="filter-btn" data-cat="tops" type="button">Жакеты и блузы</button>
+        </div>
+      </div>
+
+      <div class="catalog-grid" id="catalogGrid"></div>
+    </section>
+
+    <section id="contacts" class="info-section">
+      <div class="container">
+        <div class="info-grid">
+          <div class="info-box">
+            <div class="info-label">01 / Магазин в Самаре</div>
+            <h3>ТЦ «Охотный ряд»</h3>
+            <p>г. Самара, Московское шоссе, 53, секция 130. Работаем каждый день с 11:00 до 21:00 без выходных.</p>
+            <div class="info-links">
+              <a class="inline-link" href="tel:+79171084450">+7 (917) 108-44-50</a>
+            </div>
+          </div>
+          <div class="info-box">
+            <div class="info-label">02 / Оформление и доп. фото</div>
+            <h3>Менеджер в Telegram</h3>
+            <p>Уточнить замеры, наличие нужного цвета или попросить живые фото — отвечаем в личных сообщениях.</p>
+            <div class="info-links">
+              <a class="inline-link" href="https://t.me/mex_manager" target="_blank" rel="noopener">@mex_manager</a>
+              <a class="inline-link" href="https://t.me/mex_store_online" target="_blank" rel="noopener">Канал @mex_store_online</a>
+            </div>
+          </div>
+          <div class="info-box">
+            <div class="info-label">03 / Доставка по РФ</div>
+            <h3>Самара и регионы</h3>
+            <p>Самовывоз и примерка в шоуруме, курьер по Самаре или отправка СДЭК / Почтой России в любой город.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>MEX_STORE · Самара, ТЦ «Охотный ряд», секция 130</span>
+    <span><a href="https://t.me/mex_store_online" target="_blank" rel="noopener">@mex_store_online</a> · <a href="https://t.me/mex_manager" target="_blank" rel="noopener">@mex_manager</a></span>
+  </footer>
+
+  <!-- Cart / Order Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Ваш заказ</h2>
+      <button class="close-btn" id="closeCartBtn" type="button">Закрыть</button>
+    </div>
+    <div class="drawer-body">
+      <div id="cartItemsWrap"></div>
+
+      <div>
+        <span class="field-label">Способ получения</span>
+        <div class="delivery-opts" id="deliveryOpts">
+          <button class="del-btn active" data-del="Самовывоз (ТЦ Охотный ряд, сек. 130)" type="button">Самовывоз · ТЦ «Охотный ряд», сек. 130</button>
+          <button class="del-btn" data-del="Доставка по Самаре" type="button">Доставка по Самаре</button>
+          <button class="del-btn" data-del="Доставка по РФ (СДЭК / Почта)" type="button">Доставка по РФ (СДЭК / Почта)</button>
+        </div>
+      </div>
+
+      <div>
+        <label class="field-label" for="orderNote">Город, цвет или комментарий</label>
+        <input class="text-input" id="orderNote" type="text" placeholder="Например: цвет графит, доставка в Казань" />
+      </div>
+
+      <div>
+        <span class="field-label">Сообщение менеджеру (подставится само)</span>
+        <div class="preview-box" id="messagePreview"></div>
+      </div>
+    </div>
+    <div class="drawer-foot">
+      <div class="total-row">
+        <span>Итого</span>
+        <span id="cartTotal">0 ₽</span>
+      </div>
+      <a class="btn btn-primary btn-block" id="tgSubmitBtn" href="https://t.me/mex_manager" target="_blank" rel="noopener">
+        Оформить в Telegram (@mex_manager)
+      </a>
+      <button class="btn btn-secondary btn-block" id="copyOrderBtn" type="button">
+        Скопировать текст заказа
+      </button>
+    </div>
+  </aside>
+
+  <script>
+    const PRODUCTS = [
+      {
+        id: 'shuba-poyas',
+        num: '01',
+        cat: 'outerwear',
+        catLabel: 'Верхняя одежда',
+        title: 'Шуба с поясом',
+        price: 8000,
+        note: 'Пояс в комплекте, уточняйте оттенки',
+        sizes: ['S', 'M', 'L'],
+        img: 'assets/look1.jpg'
+      },
+      {
+        id: 'kurtka-korea',
+        num: '02',
+        cat: 'outerwear',
+        catLabel: 'Верхняя одежда',
+        title: 'Куртка со съёмным мехом (Корея)',
+        price: 9500,
+        note: 'Корейское производство, съёмный мех',
+        sizes: ['S', 'M', 'L'],
+        img: 'assets/look3.jpg'
+      },
+      {
+        id: 'zamshevaya-eko-meh',
+        num: '03',
+        cat: 'outerwear',
+        catLabel: 'Верхняя одежда',
+        title: 'Замшевая куртка с эко-мехом',
+        price: 7500,
+        note: 'Мягкая замша, тёплая подкладка',
+        sizes: ['S', 'M', 'L'],
+        img: 'assets/look6.jpg'
+      },
+      {
+        id: 'kostyum-yubka',
+        num: '04',
+        cat: 'sets',
+        catLabel: 'Костюмы и трикотаж',
+        title: 'Трикотажный костюм: свитер + юбка',
+        price: 5000,
+        note: 'Несколько расцветок в наличии',
+        sizes: ['One Size'],
+        img: 'assets/look2.jpg'
+      },
+      {
+        id: 'teplye-bryuki',
+        num: '05',
+        cat: 'sets',
+        catLabel: 'Костюмы и трикотаж',
+        title: 'Тёплые брюки с ремнём',
+        price: 5500,
+        note: 'Ремень в комплекте, есть цвета',
+        sizes: ['S', 'M', 'L'],
+        img: 'assets/look4.jpg'
+      },
+      {
+        id: 'kardigan-molniya',
+        num: '06',
+        cat: 'sets',
+        catLabel: 'Костюмы и трикотаж',
+        title: 'Кардиган на молнии',
+        price: 3500,
+        note: 'Базовые оттенки в наличии',
+        sizes: ['One Size'],
+        img: 'assets/look5.jpg'
+      },
+      {
+        id: 'bluza-choker',
+        num: '07',
+        cat: 'tops',
+        catLabel: 'Жакеты и блузы',
+        title: 'Атласная блуза с чокером',
+        price: 3000,
+        note: 'Праздничная линейка + цвета',
+        sizes: ['S', 'M'],
+        img: 'assets/look7.jpg'
+      },
+      {
+        id: 'zhaket-classic',
+        num: '08',
+        cat: 'tops',
+        catLabel: 'Жакеты и блузы',
+        title: 'Жакет приталенный',
+        price: 4000,
+        note: 'В наличии в шоуруме',
+        sizes: ['S', 'M', 'L'],
+        img: 'assets/look8.jpg'
+      }
+    ];
+
+    const state = {
+      filter: 'all',
+      selectedSizes: Object.fromEntries(PRODUCTS.map(p => [p.id, p.sizes[0]])),
+      cart: [],
+      delivery: 'Самовывоз (ТЦ Охотный ряд, сек. 130)',
+      note: ''
+    };
+
+    const fmt = (n) => n.toLocaleString('ru-RU') + ' ₽';
+
+    const grid = document.getElementById('catalogGrid');
+    const filterBar = document.getElementById('filterBar');
+    const drawer = document.getElementById('cartDrawer');
+    const backdrop = document.getElementById('drawerBackdrop');
+    const cartCount = document.getElementById('cartCount');
+    const cartItemsWrap = document.getElementById('cartItemsWrap');
+    const cartTotal = document.getElementById('cartTotal');
+    const messagePreview = document.getElementById('messagePreview');
+    const tgSubmitBtn = document.getElementById('tgSubmitBtn');
+    const copyOrderBtn = document.getElementById('copyOrderBtn');
+    const orderNote = document.getElementById('orderNote');
+
+    function renderCatalog() {
+      const list = state.filter === 'all'
+        ? PRODUCTS
+        : PRODUCTS.filter(p => p.cat === state.filter);
+
+      grid.innerHTML = list.map(p => {
+        const activeSize = state.selectedSizes[p.id];
+        const sizesHtml = p.sizes.map(s => `
+          <button class="size-btn ${s === activeSize ? 'active' : ''}"
+                  data-action="size" data-id="${p.id}" data-size="${s}" type="button">${s}</button>
+        `).join('');
+
+        return `
+          <article class="card">
+            <div class="card-media">
+              <img src="${p.img}" alt="${p.title}" loading="lazy" />
+              <span class="card-num">${p.num}</span>
+            </div>
+            <div class="card-body">
+              <div class="card-cat">${p.catLabel}</div>
+              <h3 class="card-title">${p.title}</h3>
+              <div class="card-price">${fmt(p.price)}</div>
+              <div class="card-meta">${p.note}</div>
+              <div class="size-row">${sizesHtml}</div>
+              <div class="card-actions">
+                <button class="btn-sm" data-action="add" data-id="${p.id}" type="button">В корзину</button>
+                <button class="btn-sm-outline" data-action="quick" data-id="${p.id}" type="button">Заказать</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function buildOrderText() {
+      if (!state.cart.length) {
+        return 'Здравствуйте! Подскажите, пожалуйста, по наличию моделей из каталога MEX_STORE.';
+      }
+      const lines = ['Здравствуйте! Хочу оформить заказ в MEX_STORE:', ''];
+      let total = 0;
+      state.cart.forEach((item, idx) => {
+        const sum = item.price * item.qty;
+        total += sum;
+        lines.push(`${idx + 1}. ${item.title} (размер ${item.size}) × ${item.qty} — ${fmt(sum)}`);
+      });
+      lines.push('');
+      lines.push(`Итого: ${fmt(total)}`);
+      lines.push(`Получение: ${state.delivery}`);
+      if (state.note.trim()) {
+        lines.push(`Комментарий: ${state.note.trim()}`);
+      }
+      lines.push('Подскажите, пожалуйста, по наличию и доп. фото.');
+      return lines.join('\n');
+    }
+
+    function renderCart() {
+      const count = state.cart.reduce((a, b) => a + b.qty, 0);
+      cartCount.textContent = count;
+
+      if (!state.cart.length) {
+        cartItemsWrap.innerHTML = '<div class="cart-empty">Корзина пока пустая. Добавьте модели из каталога, чтобы сформировать готовый заказ.</div>';
+        cartTotal.textContent = '0 ₽';
+      } else {
+        let total = 0;
+        cartItemsWrap.innerHTML = `<div class="cart-list">${state.cart.map((item, i) => {
+          total += item.price * item.qty;
+          return `
+            <div class="cart-item">
+              <div class="cart-item-info">
+                <strong>${item.title}</strong>
+                <span>Размер: ${item.size} · ${fmt(item.price)}</span>
+              </div>
+              <div class="qty-box">
+                <button class="qty-btn" data-cart-idx="${i}" data-delta="-1" type="button">−</button>
+                <span class="qty-val">${item.qty}</span>
+                <button class="qty-btn" data-cart-idx="${i}" data-delta="1" type="button">+</button>
+              </div>
+            </div>
+          `;
+        }).join('')}</div>`;
+        cartTotal.textContent = fmt(total);
+      }
+
+      const text = buildOrderText();
+      messagePreview.textContent = text;
+      tgSubmitBtn.href = 'https://t.me/mex_manager?text=' + encodeURIComponent(text);
+    }
+
+    function openDrawer() {
+      drawer.classList.add('open');
+      backdrop.classList.add('open');
+      drawer.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove('open');
+      backdrop.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
+    }
+
+    function addToCart(id) {
+      const prod = PRODUCTS.find(p => p.id === id);
+      if (!prod) return;
+      const size = state.selectedSizes[id] || prod.sizes[0];
+      const existing = state.cart.find(c => c.id === id && c.size === size);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id: prod.id, title: prod.title, price: prod.price, size, qty: 1 });
+      }
+      renderCart();
+    }
+
+    filterBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      state.filter = btn.dataset.cat;
+      filterBar.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderCatalog();
+    });
+
+    grid.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const { action, id, size } = btn.dataset;
+      if (action === 'size') {
+        state.selectedSizes[id] = size;
+        renderCatalog();
+      } else if (action === 'add') {
+        addToCart(id);
+        openDrawer();
+      } else if (action === 'quick') {
+        const prod = PRODUCTS.find(p => p.id === id);
+        const s = state.selectedSizes[id] || prod.sizes[0];
+        const msg = `Здравствуйте! Интересует «${prod.title}» (${fmt(prod.price)}, размер ${s}) из каталога MEX_STORE. Подскажите по наличию и доп. фото.`;
+        window.open('https://t.me/mex_manager?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+      }
+    });
+
+    cartItemsWrap.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-cart-idx]');
+      if (!btn) return;
+      const idx = Number(btn.dataset.cartIdx);
+      const delta = Number(btn.dataset.delta);
+      const item = state.cart[idx];
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) state.cart.splice(idx, 1);
+      renderCart();
+    });
+
+    document.getElementById('deliveryOpts').addEventListener('click', (e) => {
+      const btn = e.target.closest('.del-btn');
+      if (!btn) return;
+      state.delivery = btn.dataset.del;
+      document.querySelectorAll('.del-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderCart();
+    });
+
+    orderNote.addEventListener('input', () => {
+      state.note = orderNote.value;
+      renderCart();
+    });
+
+    copyOrderBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(buildOrderText());
+        copyOrderBtn.textContent = 'Скопировано';
+        setTimeout(() => { copyOrderBtn.textContent = 'Скопировать текст заказа'; }, 1600);
+      } catch {
+        copyOrderBtn.textContent = 'Выделите текст выше';
+      }
+    });
+
+    document.getElementById('openCartBtn').addEventListener('click', openDrawer);
+    document.getElementById('closeCartBtn').addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+
+    renderCatalog();
+    renderCart();
+  </script>
+</body>
+</html>
